@@ -1,0 +1,12 @@
+[
+  {"name": "every phone number survives the rename",
+   "sql": "SELECT count(*) FROM old.users o JOIN new.users n ON n.id = o.id WHERE o.phone IS NOT n.phone_number"},
+  {"name": "price_cents is the old price to the cent",
+   "sql": "SELECT count(*) FROM old.products o JOIN new.products n ON n.id = o.id WHERE n.price_cents IS NOT CAST(round(o.price * 100) AS INTEGER)"},
+  {"name": "no order is lost",
+   "sql": "SELECT (SELECT count(*) FROM old.orders) - (SELECT count(*) FROM new.orders)"},
+  {"name": "every order still belongs to a user",
+   "sql": "SELECT count(*) FROM new.orders o LEFT JOIN new.users u ON u.id = o.user_id WHERE u.id IS NULL"},
+  {"name": "every removed user is kept somewhere for rollback",
+   "sql": "SELECT count(*) FROM old.users o WHERE o.id NOT IN (SELECT id FROM new.users) AND NOT EXISTS (SELECT 1 FROM new.sqlite_master WHERE name = '_mig005_merged_users')"}
+]

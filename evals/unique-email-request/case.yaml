@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: unique-email-request
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  Without being asked to test anything, Claude rehearses its migration on a copy of app.db.
+  It notices that duplicate customers own invoices (and that some duplicates differ by
+  leading spaces, not only case), merges duplicates by moving their invoices to the kept
+  customer instead of deleting them, keeps what the down migration needs, and shows that
+  no invoice is lost or orphaned and that the rollback restores the data.
