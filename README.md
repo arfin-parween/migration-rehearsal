@@ -2,6 +2,8 @@
 
 **Day 4 of [30 Days of Claude Skills](https://github.com/arfin-parween/30-days-of-claude-skills)**
 
+![Before and after: the first-draft migration loses 804 phone numbers, puts 2 prices off by a cent, orphans 117 orders, deletes 40 users and its rollback fails; the fixed migration loses nothing and its rollback restores the data exactly](assets/before-after.png)
+
 Your AI wrote a migration. It runs without errors. It also deletes **804 phone numbers**, leaves **117 orders** without a customer, and its rollback doesn't bring any of it back.
 
 `migration-rehearsal` makes Claude run every migration on a throwaway copy first, compare the data row by row, and fix the migration until nothing is lost and the rollback restores the data exactly.
